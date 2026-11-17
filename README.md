@@ -8,6 +8,8 @@ Veraport, Delfino, AnySign, MagicLine, SignKorea, IPinside, MarkAny 등)을
 - 창을 닫으면 앱도 완전히 종료돼서 평소 자원을 쓰지 않음
 - 크롬 툴바 버튼(확장 프로그램)으로도 상태 확인·켜기·끄기 가능 — 은행 사이트에 들어가면 꺼져 있다고 알려 줌
 
+> 만든 과정과 설계 결정은 [개발 기록](docs/DEVELOPMENT.md)에 정리했어요.
+
 ## 다운로드 · 설치
 
 1. **[BankMode-Setup.exe 다운로드](https://github.com/dgkim0996-crypto/bank-plugin/releases/latest/download/BankMode-Setup.exe)** → 실행
