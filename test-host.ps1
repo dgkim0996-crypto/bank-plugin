@@ -26,7 +26,12 @@ $psi.UseShellExecute = $false
 $psi.RedirectStandardInput = $true
 $psi.RedirectStandardOutput = $true
 $psi.CreateNoWindow = $true
-$p = [System.Diagnostics.Process]::Start($psi)
+# 콘솔 입력이 UTF-8(65001)이면 .NET이 stdin 맨 앞에 BOM을 써서 길이 값이 깨진다. BOM 없는 UTF-8로 시작한다
+$oldInputEncoding = [Console]::InputEncoding
+try {
+    [Console]::InputEncoding = New-Object System.Text.UTF8Encoding($false)
+    $p = [System.Diagnostics.Process]::Start($psi)
+} finally { [Console]::InputEncoding = $oldInputEncoding }
 $stdin = $p.StandardInput.BaseStream
 $stdout = $p.StandardOutput.BaseStream
 
