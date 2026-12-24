@@ -9,7 +9,7 @@
 
 #define AppName "은행 모드"
 #ifndef AppVersion
-#define AppVersion "1.0.2"
+#define AppVersion "1.0.3"
 #endif
 #define AppPublisher "BankMode"
 #define ExeName "BankMode.exe"

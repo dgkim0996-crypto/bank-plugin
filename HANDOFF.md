@@ -2,7 +2,7 @@
 
 ## 현재 배포 상태
 
-- 로컬 기준 릴리스는 `v1.0.2`입니다. GitHub Release 및 Chrome Web Store 심사 제출은 완료되었습니다.
+- 최신 공개 릴리스는 `v1.0.2`이고, `1.0.3`을 준비 중입니다(태그와 웹스토어 업로드 전). 1.0.3은 PC 앱 수정이며 확장은 버전 번호만 바뀌었습니다.
 - Chrome Web Store 화면에서 아직 `검토 대기 중`입니다. 자동 게시가 꺼져 있어 승인 후 수동 게시가 필요합니다.
 - 공개 개인정보처리방침: https://dgkim0996-crypto.github.io/bank-plugin/privacy-policy.html
 - 공개 릴리스: https://github.com/dgkim0996-crypto/bank-plugin/releases/tag/v1.0.2

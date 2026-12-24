@@ -183,7 +183,7 @@ powershell -ExecutionPolicy Bypass -File build-dist.ps1
 ```
 
 1. 앱 빌드 (`bin\BankMode.exe`)
-2. 크롬 웹스토어 업로드용 확장 zip (`dist\bankmode-extension-store-v1.0.2.zip`) — 개발용 key를 뺀 버전, 사이트 권한 목록은 `sites.json`에서 생성
+2. 크롬 웹스토어 업로드용 확장 zip (`dist\bankmode-extension-store-v1.0.3.zip`) — 개발용 key를 뺀 버전, 사이트 권한 목록은 `sites.json`에서 생성
 3. **Inno Setup**이 깔려 있으면 확장 버전과 맞춘 설치 프로그램 `dist\BankMode-Setup.exe` 까지 컴파일
    - 없으면: `winget install JRSoftware.InnoSetup` 또는 <https://jrsoftware.org/isdl.php> 로 설치 후 다시 실행
 
@@ -204,7 +204,7 @@ powershell -ExecutionPolicy Bypass -File build-dist.ps1
 일반 사용자는 웹스토어 밖의 확장을 설치하기 어렵기 때문에, 널리 쓰려면 웹스토어에 올려야 합니다.
 
 1. [크롬 개발자 대시보드](https://chrome.google.com/webstore/devconsole)에 가입 (최초 등록비 $5)
-2. `dist\bankmode-extension-store-v1.0.2.zip` 업로드 — 공개 범위는 전체 공개 또는 **'미등록(Unlisted)'**(링크 아는 사람만) 선택 가능
+2. `dist\bankmode-extension-store-v1.0.3.zip` 업로드 — 공개 범위는 전체 공개 또는 **'미등록(Unlisted)'**(링크 아는 사람만) 선택 가능
 3. 심사 통과 후, 대시보드에서 **배정된 확장 ID**를 복사
 4. 그 ID를 앱이 허용하도록 등록. 둘 중 하나:
    - 다시 빌드하지 않기: `%APPDATA%\BankMode\extension-ids.txt` 에 ID를 한 줄 적고, 앱에서 `크롬 확장 연결`을 다시 누름
