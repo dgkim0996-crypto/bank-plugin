@@ -2,10 +2,11 @@
 
 은행·증권·카드·공공 사이트용 보안 프로그램(AhnLab Safe Transaction, nProtect, TouchEn nxKey, CrossEX,
 Veraport, Delfino, AnySign, MagicLine, SignKorea, IPinside, MarkAny 등)을
-**평소엔 꺼 두고, 은행 업무할 때만 버튼 한 번으로 전부 켜는** 윈도우 앱입니다.
+**평소엔 꺼 두고, 은행 업무할 때만 한꺼번에 켜는** 윈도우 앱입니다.
 
 - 실행 파일 하나(약 90 KB), 추가 설치 없음 — 윈도우에 기본 포함된 .NET Framework 4.8로 동작
 - 창을 닫으면 앱도 완전히 종료돼서 평소 자원을 쓰지 않음
+- **AhnLab Safe Transaction, nProtect처럼 자체 보호가 있는 프로그램은 끄지 못할 수 있음** — 못 끈 항목은 실패로 표시 ([자세히](#안-꺼질-수-있는-것))
 - 크롬 툴바 버튼(확장 프로그램)으로도 상태 확인·켜기·끄기 가능 — 은행 사이트에 들어가면 꺼져 있다고 알려 줌
 
 > 만든 과정과 설계 결정은 [개발 기록](docs/DEVELOPMENT.md)에 정리했어요.
@@ -182,7 +183,7 @@ powershell -ExecutionPolicy Bypass -File build-dist.ps1
 ```
 
 1. 앱 빌드 (`bin\BankMode.exe`)
-2. 크롬 웹스토어 업로드용 확장 zip (`dist\bankmode-extension-store-v1.0.2.zip`) — 개발용 key를 뺀 버전, 사이트 권한 목록은 `sites.json`에서 생성
+2. 크롬 웹스토어 업로드용 확장 zip (`dist\bankmode-extension-store-v1.0.3.zip`) — 개발용 key를 뺀 버전, 사이트 권한 목록은 `sites.json`에서 생성
 3. **Inno Setup**이 깔려 있으면 확장 버전과 맞춘 설치 프로그램 `dist\BankMode-Setup.exe` 까지 컴파일
    - 없으면: `winget install JRSoftware.InnoSetup` 또는 <https://jrsoftware.org/isdl.php> 로 설치 후 다시 실행
 
@@ -203,7 +204,7 @@ powershell -ExecutionPolicy Bypass -File build-dist.ps1
 일반 사용자는 웹스토어 밖의 확장을 설치하기 어렵기 때문에, 널리 쓰려면 웹스토어에 올려야 합니다.
 
 1. [크롬 개발자 대시보드](https://chrome.google.com/webstore/devconsole)에 가입 (최초 등록비 $5)
-2. `dist\bankmode-extension-store-v1.0.2.zip` 업로드 — 공개 범위는 전체 공개 또는 **'미등록(Unlisted)'**(링크 아는 사람만) 선택 가능
+2. `dist\bankmode-extension-store-v1.0.3.zip` 업로드 — 공개 범위는 전체 공개 또는 **'미등록(Unlisted)'**(링크 아는 사람만) 선택 가능
 3. 심사 통과 후, 대시보드에서 **배정된 확장 ID**를 복사
 4. 그 ID를 앱이 허용하도록 등록. 둘 중 하나:
    - 다시 빌드하지 않기: `%APPDATA%\BankMode\extension-ids.txt` 에 ID를 한 줄 적고, 앱에서 `크롬 확장 연결`을 다시 누름

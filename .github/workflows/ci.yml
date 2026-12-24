@@ -1,0 +1,41 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --no-progress --yes
+
+      - name: Build application and release packages
+        shell: pwsh
+        run: .\build-dist.ps1
+
+      - name: Test classifier and operation results
+        shell: pwsh
+        run: .\tests\run-classifier-tests.ps1
+
+      - name: Validate native messaging host
+        shell: pwsh
+        run: |
+          .\test-host.ps1 -Command status -ViaCmd -ExtensionId 'pmjnagnjdiidgplgfeckafeamdiflkbe'
+          if (-not $?) { throw '개발용 확장 native messaging 검사 실패' }
+          .\test-host.ps1 -Command status -ViaCmd -ExtensionId 'finlhbijjakfdccdbibdccfkljkgbjck'
+          if (-not $?) { throw '스토어 확장 native messaging 검사 실패' }
+
+      - name: Validate distributable packages
+        shell: pwsh
+        run: .\tests\validate-dist.ps1

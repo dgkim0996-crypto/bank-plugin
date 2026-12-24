@@ -5,17 +5,19 @@
 param(
     [ValidateSet('status', 'on', 'off')][string]$Command = 'status',
     [string]$Exe = (Join-Path $PSScriptRoot 'bin\BankMode.exe'),
-    [switch]$ViaCmd
+    [switch]$ViaCmd,
+    [string]$ExtensionId = 'pmjnagnjdiidgplgfeckafeamdiflkbe'
 )
 $ErrorActionPreference = 'Stop'
 if (-not (Test-Path $Exe)) { throw "실행 파일이 없어요: $Exe (먼저 build.ps1 실행)" }
 $Exe = (Resolve-Path $Exe).Path
+if ($ViaCmd -and $ExtensionId -notmatch '^[a-p]{32}$') { throw "확장 ID 형식이 올바르지 않아요: $ExtensionId" }
 
 $psi = New-Object System.Diagnostics.ProcessStartInfo
 if ($ViaCmd) {
     # 크롬(윈도우)은 cmd.exe /d /s /c "호스트 경로 확장출처 --parent-window=0" 형태로 실행한다
     $psi.FileName = Join-Path $env:WINDIR 'System32\cmd.exe'
-    $psi.Arguments = '/d /s /c ""' + $Exe + '" chrome-extension://pmjnagnjdiidgplgfeckafeamdiflkbe/ --parent-window=0"'
+    $psi.Arguments = '/d /s /c ""' + $Exe + '" chrome-extension://' + $ExtensionId + '/ --parent-window=0"'
 } else {
     $psi.FileName = $Exe
     $psi.Arguments = '--native-host'
@@ -24,7 +26,12 @@ $psi.UseShellExecute = $false
 $psi.RedirectStandardInput = $true
 $psi.RedirectStandardOutput = $true
 $psi.CreateNoWindow = $true
-$p = [System.Diagnostics.Process]::Start($psi)
+# 콘솔 입력이 UTF-8(65001)이면 .NET이 stdin 맨 앞에 BOM을 써서 길이 값이 깨진다. BOM 없는 UTF-8로 시작한다
+$oldInputEncoding = [Console]::InputEncoding
+try {
+    [Console]::InputEncoding = New-Object System.Text.UTF8Encoding($false)
+    $p = [System.Diagnostics.Process]::Start($psi)
+} finally { [Console]::InputEncoding = $oldInputEncoding }
 $stdin = $p.StandardInput.BaseStream
 $stdout = $p.StandardOutput.BaseStream
 

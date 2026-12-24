@@ -714,7 +714,23 @@ namespace BankMode
         public void Fail(string msg)
         {
             Failures++;
-            Log("  ! " + msg);
+            Log(FailPrefix + msg);
+        }
+
+        public const string FailPrefix = "  ! ";
+
+        // 관리자 권한으로 따로 실행한 단계의 로그와 종료 코드를 이쪽 결과에 합친다.
+        // 실패 줄을 세지 않으면 관리자 단계가 실패해도 '완료'로 보인다
+        public void MergeElevated(IEnumerable<string> lines, int exitCode)
+        {
+            int before = Failures;
+            foreach (string line in lines)
+            {
+                if (line.StartsWith(FailPrefix)) Failures++;
+                Log(line);
+            }
+            if (exitCode != 0 && Failures == before)
+                Fail("관리자 권한 작업이 정상적으로 끝나지 않았어요 (종료 코드 " + exitCode + ")");
         }
     }
 
@@ -1288,6 +1304,19 @@ namespace BankMode
             });
         }
 
+        // 끄기 결과 문구 (앱 창과 크롬 확장이 같이 씀). 실패했거나 아직 실행 중이면 '완료'라고 하지 않는다
+        public static string OffMessage(int failures, int stillRunning, long freedBytes)
+        {
+            string msg = OffSucceeded(failures, stillRunning) ? "끄기 완료" : "일부만 껐어요";
+            long mb = (long)Math.Round(freedBytes / 1048576.0);
+            if (mb > 0) msg += " — 메모리 약 " + mb + " MB 확보";
+            if (stillRunning > 0)
+                msg += " (" + stillRunning + "개는 아직 실행 중이에요. 자체 보호로 종료를 막는 프로그램은 끌 수 없으니, 계속 남으면 앱 목록에서 체크를 해제하세요)";
+            return msg;
+        }
+
+        public static bool OffSucceeded(int failures, int stillRunning) { return failures == 0 && stillRunning == 0; }
+
         // 끄기: 내 권한으로 할 수 있는 것부터 → 남은 것만 관리자 권한으로
         public static bool TurnOff(Ctx c)
         {
@@ -1425,9 +1454,14 @@ namespace BankMode
                 psi.ErrorDialog = true;
                 psi.ErrorDialogParentHandle = c.Owner;
             }
+            int exitCode;
             try
             {
-                using (var p = Process.Start(psi)) p.WaitForExit();
+                using (var p = Process.Start(psi))
+                {
+                    p.WaitForExit();
+                    exitCode = p.ExitCode;
+                }
             }
             catch (Win32Exception ex)
             {
@@ -1435,7 +1469,7 @@ namespace BankMode
                 c.Fail("관리자 권한 요청을 취소해서 이 단계는 건너뛰었어요");
                 return false;
             }
-            foreach (string line in File.ReadAllLines(logPath, Encoding.UTF8)) c.Log(line);
+            c.MergeElevated(File.ReadAllLines(logPath, Encoding.UTF8), exitCode);
             return true;
         }
     }
