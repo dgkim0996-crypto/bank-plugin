@@ -2,10 +2,11 @@
 
 은행·증권·카드·공공 사이트용 보안 프로그램(AhnLab Safe Transaction, nProtect, TouchEn nxKey, CrossEX,
 Veraport, Delfino, AnySign, MagicLine, SignKorea, IPinside, MarkAny 등)을
-**평소엔 꺼 두고, 은행 업무할 때만 버튼 한 번으로 전부 켜는** 윈도우 앱입니다.
+**평소엔 꺼 두고, 은행 업무할 때만 한꺼번에 켜는** 윈도우 앱입니다.
 
 - 실행 파일 하나(약 90 KB), 추가 설치 없음 — 윈도우에 기본 포함된 .NET Framework 4.8로 동작
 - 창을 닫으면 앱도 완전히 종료돼서 평소 자원을 쓰지 않음
+- **AhnLab Safe Transaction, nProtect처럼 자체 보호가 있는 프로그램은 끄지 못할 수 있음** — 못 끈 항목은 실패로 표시 ([자세히](#안-꺼질-수-있는-것))
 - 크롬 툴바 버튼(확장 프로그램)으로도 상태 확인·켜기·끄기 가능 — 은행 사이트에 들어가면 꺼져 있다고 알려 줌
 
 > 만든 과정과 설계 결정은 [개발 기록](docs/DEVELOPMENT.md)에 정리했어요.

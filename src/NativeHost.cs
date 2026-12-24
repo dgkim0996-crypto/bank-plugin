@@ -138,11 +138,8 @@ namespace BankMode
                 if (done) Thread.Sleep(500);
                 mods = Scanner.Discover(settings);
                 var sum = Summary.Of(mods);
-                string msg = done ? "끄기 완료" : "끄지 못했어요";
-                if (done && before > sum.Memory) msg += " — 메모리 약 " + Mb(before - sum.Memory) + " MB 확보";
-                if (done && sum.Running > 0) msg += " (" + sum.Running + "개는 아직 실행 중: 자체 보호 기능 때문일 수 있어요)";
-                resp["ok"] = done && c.Failures == 0;
-                resp["message"] = msg;
+                resp["ok"] = done && Bank.OffSucceeded(c.Failures, sum.Running);
+                resp["message"] = done ? Bank.OffMessage(c.Failures, sum.Running, before - sum.Memory) : "끄지 못했어요";
             }
             else
             {

@@ -458,10 +458,8 @@ namespace BankMode
 
                 long freed = before - Managed().Sum(m => m.Memory);
                 int still = Managed().Count(m => m.IsRunning);
-                string msg = "끄기 완료";
-                if (freed > 0) msg += " — 메모리 약 " + Mb(freed) + " 확보";
-                if (still > 0) msg += " (" + still + "개는 아직 실행 중: 자체 보호 기능 때문일 수 있어요)";
-                Log(msg);
+                retryOffAvailable = !Bank.OffSucceeded(c.Failures, still);
+                Log(Bank.OffMessage(c.Failures, still, freed));
             }
             catch (Exception ex) { Log("  ! 오류: " + ex.Message); }
             finally { SetBusy(false, null); if (retryLink != null) retryLink.Visible = retryOffAvailable; }
@@ -482,7 +480,9 @@ namespace BankMode
                 if (!done) return;
                 await Task.Delay(500);
                 await FullRefresh();
-                Log(c.Failures == 0 ? "남은 항목 재시도 완료" : "일부 항목은 아직 꺼지지 않았어요 (! 표시 참고)");
+                int still = Managed().Count(m => m.IsRunning);
+                retryOffAvailable = !Bank.OffSucceeded(c.Failures, still);
+                Log(retryOffAvailable ? Bank.OffMessage(c.Failures, still, 0) : "남은 항목 재시도 완료");
             }
             catch (Exception ex) { retryOffAvailable = true; Log("  ! 재시도 오류: " + ex.Message); }
             finally { SetBusy(false, null); if (retryLink != null) retryLink.Visible = retryOffAvailable; }
